@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🤖 Agent Dashboard</h1>
+    <p class="subtitle">Development · Code Review · DX Evaluation</p>
+  </header>
+
+  <main>
+    <!-- Dev Agent Panel -->
+    <section class="panel" id="dev-panel">
+      <h2>Development Agent</h2>
+      <div class="controls">
+        <input id="dev-agent-name" placeholder="Agent name" />
+        <button onclick="createAgent('DEVELOPMENT', 'dev-agent-name')">Create Agent</button>
+      </div>
+      <div class="controls">
+        <input id="task-agent-id" placeholder="Agent ID" type="number" />
+        <input id="task-title" placeholder="Task title" />
+        <button onclick="createTask()">Add Task</button>
+      </div>
+      <div id="dev-agents" class="list"></div>
+      <div id="tasks-list" class="list"></div>
+    </section>
+
+    <!-- Review Agent Panel -->
+    <section class="panel" id="review-panel">
+      <h2>Code Review Agent</h2>
+      <div class="controls">
+        <input id="review-agent-name" placeholder="Agent name" />
+        <button onclick="createAgent('CODE_REVIEW', 'review-agent-name')">Create Agent</button>
+      </div>
+      <div class="controls">
+        <input id="review-agent-id" placeholder="Agent ID" type="number" />
+        <input id="review-file-path" placeholder="File path" />
+        <button onclick="createReview()">Add Review</button>
+      </div>
+      <div id="review-agents" class="list"></div>
+      <div id="reviews-list" class="list"></div>
+    </section>
+
+    <!-- Evaluator Agent Panel -->
+    <section class="panel" id="eval-panel">
+      <h2>DX Evaluator Agent</h2>
+      <div class="controls">
+        <input id="eval-agent-name" placeholder="Agent name" />
+        <button onclick="createAgent('EVALUATOR', 'eval-agent-name')">Create Agent</button>
+      </div>
+      <div class="eval-form">
+        <input id="eval-agent-id" placeholder="Agent ID" type="number" />
+        <input id="eval-project" placeholder="Project name" />
+        <input id="eval-tool" placeholder="Tool name (e.g. Warp)" />
+        <textarea id="eval-well" placeholder="What went well?"></textarea>
+        <textarea id="eval-improve" placeholder="What can be improved?"></textarea>
+        <textarea id="eval-details" placeholder="Detailed notes"></textarea>
+        <label>Rating (1-5): <input id="eval-rating" type="number" min="1" max="5" value="3" /></label>
+        <button onclick="createEvaluation()">Submit Evaluation</button>
+      </div>
+      <div id="eval-agents" class="list"></div>
+      <div id="evaluations-list" class="list"></div>
+      <div id="eval-summary" class="summary"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
